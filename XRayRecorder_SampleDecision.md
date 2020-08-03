@@ -8,7 +8,7 @@ public enum SampleDecision
 
 ## Inheritance
 
-`Encodable`, `String`
+`String`
 
 ## Enumeration Cases
 

@@ -17,6 +17,8 @@
     A 64-bit identifier in **16 hexadecimal digits**.
   - [XRayRecorder.TraceID](./XRayRecorder_TraceID):​
     X-Ray Trace ID used to group `XRayRecorder.Segment`s.
+  - [XRayRecorder.SampleDecision](./XRayRecorder_SampleDecision):​
+    Sampling decision.
   - [XRayRecorder.TraceContext](./XRayRecorder_TraceContext):​
     X-Ray Trace Context propagated in a tracing header.
   - [XRayLogEmitter](./XRayLogEmitter):​

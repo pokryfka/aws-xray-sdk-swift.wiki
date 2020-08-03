@@ -6,6 +6,7 @@
   - [XRayRecorder](./XRayRecorder)
   - [XRayRecorder.Config](./XRayRecorder.Config)
   - [XRayRecorder.Config.ContextMissingStrategy](./XRayRecorder.Config.ContextMissingStrategy)
+  - [XRayRecorder.SampleDecision](./XRayRecorder.SampleDecision)
   - [XRayRecorder.Segment](./XRayRecorder.Segment)
   - [XRayRecorder.Segment.Encoding](./XRayRecorder.Segment.Encoding)
   - [XRayRecorder.Segment.ID](./XRayRecorder.Segment.ID)
