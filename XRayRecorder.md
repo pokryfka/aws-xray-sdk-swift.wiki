@@ -1,6 +1,6 @@
 # XRayRecorder
 
-XRay tracer.
+X-Ray tracer.
 
 ``` swift
 public class XRayRecorder

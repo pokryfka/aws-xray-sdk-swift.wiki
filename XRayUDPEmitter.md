@@ -1,6 +1,6 @@
 # XRayUDPEmitter
 
-Send `XRayRecorder.Segment`s to the X-Ray daemon, which will buffer them and upload to the X-Ray API in batches.
+Sends `XRayRecorder.Segment`s to the X-Ray daemon, which will buffer them and upload to the X-Ray API in batches.
 The X-Ray SDK sends segment documents to the daemon to avoid making calls to AWS directly.
 
 ``` swift

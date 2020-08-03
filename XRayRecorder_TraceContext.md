@@ -1,6 +1,6 @@
 # XRayRecorder.TraceContext
 
-XRay Trace Context propagated in a tracing header.
+X-Ray Trace Context propagated in a tracing header.
 
 ``` swift
 public struct TraceContext
@@ -47,7 +47,7 @@ X-Amzn-Trace-Id:​ Root=1-5759e988-bd862e3fe1be46a994272793;Parent=53995c3f42cd
 Creates new Trace Context.
 
 ``` swift
-public init(traceId:​ XRayRecorder.TraceID = .init(), parentId:​ XRayRecorder.Segment.ID? = nil, sampled:​ XRayRecorder.SampleDecision = .sampled)
+public init(traceId:​ TraceID = .init(), parentId:​ Segment.ID? = nil, sampled:​ Bool = true)
 ```
 
 #### Parameters
@@ -76,7 +76,7 @@ may throw `XRayRecorder.TraceError` if the value is invalid.
 
 ### `traceId`
 
-root trace ID
+Root trace ID.
 
 ``` swift
 let traceId:​ TraceID
@@ -84,18 +84,18 @@ let traceId:​ TraceID
 
 ### `parentId`
 
-parent segment ID
+Parent segment ID.
 
 ``` swift
 var parentId:​ Segment.ID?
 ```
 
-### `sampled`
+### `isSampled`
 
-sampling decision
+`sampled` flag.
 
 ``` swift
-var sampled:​ XRayRecorder.SampleDecision
+var isSampled:​ Bool
 ```
 
 ### `tracingHeader`

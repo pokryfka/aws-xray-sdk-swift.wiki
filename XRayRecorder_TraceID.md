@@ -1,7 +1,9 @@
 # XRayRecorder.TraceID
 
+X-Ray Trace ID used to group `XRayRecorder.Segment`s.
+
 ``` swift
-public struct TraceID:​ CustomStringConvertible
+public struct TraceID:​ RawRepresentable, Equatable
 ```
 
 # Trace ID Format
@@ -22,9 +24,15 @@ For example, `1-58406520-a006649127e371903a2de979`. This includes:​
 
 ## Inheritance
 
-`CustomStringConvertible`, `Encodable`, `Hashable`
+`Equatable`, `RawRepresentable`
 
 ## Initializers
+
+### `init?(rawValue:​)`
+
+``` swift
+public init?(rawValue:​ String)
+```
 
 ### `init()`
 
@@ -36,22 +44,8 @@ public init()
 
 ## Properties
 
-### `description`
+### `rawValue`
 
 ``` swift
-var description:​ String
-```
-
-## Methods
-
-### `hash(into:​)`
-
-``` swift
-public func hash(into hasher:​ inout Hasher)
-```
-
-### `encode(to:​)`
-
-``` swift
-public func encode(to encoder:​ Encoder) throws
+var rawValue:​ String
 ```
