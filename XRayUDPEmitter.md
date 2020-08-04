@@ -56,3 +56,9 @@ public func flush(_ callback:​ @escaping (Error?) -> Void)
 ``` swift
 public func flush(on eventLoop:​ EventLoop? = nil) -> EventLoopFuture<Void>
 ```
+
+### `shutdown(_:​)`
+
+``` swift
+public func shutdown(_ callback:​ @escaping (Error?) -> Void)
+```

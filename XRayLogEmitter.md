@@ -50,5 +50,11 @@ public func send(_ segment:​ XRayRecorder.Segment)
 ### `flush(_:​)`
 
 ``` swift
-public func flush(_:​ @escaping (Error?) -> Void)
+public func flush(_ callback:​ @escaping (Error?) -> Void)
+```
+
+### `shutdown(_:​)`
+
+``` swift
+public func shutdown(_ callback:​ @escaping (Error?) -> Void)
 ```

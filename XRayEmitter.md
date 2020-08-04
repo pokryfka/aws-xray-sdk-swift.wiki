@@ -35,3 +35,16 @@ func flush(_ callback:​ @escaping (Error?) -> Void)
 ### Parameters
 
   - callback:​ - callback:​ callback with error if the operation failed.
+
+## shutdown(\_:​)
+
+Sends pending `XRayRecorder.Segment`s,
+May be blocking.
+
+``` swift
+func shutdown(_ callback:​ @escaping (Error?) -> Void)
+```
+
+### Parameters
+
+  - callback:​ - callback:​ callback with error if the operation failed.

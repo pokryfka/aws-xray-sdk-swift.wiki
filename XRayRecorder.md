@@ -159,3 +159,18 @@ public func wait(_ callback:​ ((Error?) -> Void)? = nil)
 #### Parameters
 
   - callback:​ - callback:​ callback with error if the operation failed.
+
+### `shutdown(_:​)`
+
+Flushes the emitter.
+May be blocking.
+
+``` swift
+public func shutdown(_ callback:​ ((Error?) -> Void)? = nil)
+```
+
+`XRayRecorder.Segment`s after `shutdown` are **NOT** recorded.
+
+#### Parameters
+
+  - callback:​ - callback:​ callback with error if the operation failed.
