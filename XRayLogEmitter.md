@@ -25,17 +25,18 @@ public init(logger:​ Logger, encoding:​ XRayRecorder.Segment.Encoding? = nil
   - logger:​ - logger:​ logger instance.
   - encoding:​ - encoding:​ Contains encoder used to encode `XRayRecorder.Segment` to JSON string.
 
-### `init(label:​encoding:​)`
+### `init(label:​onlyErrors:​encoding:​)`
 
 Creates an instance of `XRayLogEmitter`.
 
 ``` swift
-public init(label:​ String? = nil, encoding:​ XRayRecorder.Segment.Encoding? = nil)
+public init(label:​ String? = nil, onlyErrors:​ Bool = false, encoding:​ XRayRecorder.Segment.Encoding? = nil)
 ```
 
 #### Parameters
 
   - label:​ - label:​ logger label used to create a logger instance.
+  - onlyErrors:​ - onlyErrors:​ if `true`, only errors are logged.
   - encoding:​ - encoding:​ Contains encoder used to encode `XRayRecorder.Segment` to JSON string.
 
 ## Methods

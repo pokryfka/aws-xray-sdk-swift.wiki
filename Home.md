@@ -12,7 +12,6 @@
     X-Ray tracer.
   - [XRayRecorder.Segment](./XRayRecorder_Segment):​
     A segment records tracing information about a request that your application serves.
-    At a minimum, a segment records the name, ID, start time, trace ID, and end time of the request.
   - [XRayRecorder.Segment.ID](./XRayRecorder_Segment_ID):​
     A 64-bit identifier in **16 hexadecimal digits**.
   - [XRayRecorder.TraceID](./XRayRecorder_TraceID):​

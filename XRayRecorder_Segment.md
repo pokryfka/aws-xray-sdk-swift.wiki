@@ -1,11 +1,12 @@
 # XRayRecorder.Segment
 
 A segment records tracing information about a request that your application serves.
-At a minimum, a segment records the name, ID, start time, trace ID, and end time of the request.
 
 ``` swift
 public class Segment
 ```
+
+At a minimum, a segment records the name, ID, start time, trace ID, and end time of the request.
 
 # References
 
@@ -71,20 +72,6 @@ Creates new subsegment.
   - name:​ - name:​ segment name
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ subsegment body
-
-### `subsegment(name:​metadata:​body:​)`
-
-Creates new subsegment.
-
-``` swift
-@inlinable public func subsegment<T>(name:​ String, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ () -> EventLoopFuture<T>) -> EventLoopFuture<T>
-```
-
-#### Parameters
-
-  - name:​ - name:​ segment name
-  - metadata:​ - metadata:​ segment metadata
-  - body:​ - body:​ segment body
 
 ### `setHTTPRequest(method:​url:​userAgent:​clientIP:​)`
 
@@ -323,17 +310,19 @@ X-Ray indexes up to 50 annotations per trace.
 
 ### `setMetadata(_:​)`
 
-Sets a metadata object.
+Sets metadata object.
 
 ``` swift
-public func setMetadata(_ newElements:​ Metadata)
+public func setMetadata(_ metadata:​ Metadata)
 ```
+
+Replaces all previously set metadata.
 
 Keys starting with `AWS.` are reserved for use by AWS-provided SDKs and clients.
 
 #### Parameters
 
-  - newElements:​ - newElements:​ metadata object
+  - metadata:​ - metadata:​ metadata object
 
 ### `setMetadata(_:​forKey:​)`
 
@@ -354,9 +343,20 @@ Keys starting with `AWS.` are reserved for use by AWS-provided SDKs and clients.
 
 ### `appendMetadata(_:​forKey:​)`
 
+Appends a metadata value.
+
 ``` swift
 public func appendMetadata(_ value:​ AnyEncodable, forKey key:​ String)
 ```
+
+Stores the value in a collection, appending to the end of the collection if it already exists.
+
+Keys starting with `AWS.` are reserved for use by AWS-provided SDKs and clients.
+
+#### Parameters
+
+  - value:​ - value:​ metadata value
+  - key:​ - key:​ metadata key
 
 ### `encode(to:​)`
 
