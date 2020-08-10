@@ -24,7 +24,7 @@ The IP address and port of the X-Ray daemon is configured using `AWS_XRAY_DAEMON
 Creates an instance of `XRayUDPEmitter`.
 
 ``` swift
-public convenience init(encoding:​ XRayRecorder.Segment.Encoding, eventLoopGroupProvider:​ EventLoopGroupProvider = .createNew, config:​ Config = Config()) throws
+public convenience init(encoding:​ SegmentEncoding, eventLoopGroupProvider:​ EventLoopGroupProvider = .createNew, config:​ Config = Config()) throws
 ```
 
 #### Parameters

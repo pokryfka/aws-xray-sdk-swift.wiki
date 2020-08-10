@@ -47,16 +47,6 @@ Indicates if the segment is recording information.
 var isSampled:​ Bool
 ```
 
-### `name`
-
-The logical name of the service that handled the request, up to **200 characters**.
-For example, your application's name or domain name.
-Names can contain Unicode letters, numbers, and whitespace, and the following symbols:​ \_, ., :​, /, %, &, \#, =, +, , -, @
-
-``` swift
-var name:​ String
-```
-
 ## Methods
 
 ### `subsegment(name:​metadata:​body:​)`

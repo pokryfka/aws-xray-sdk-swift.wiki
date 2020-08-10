@@ -1,13 +1,17 @@
 # Types
 
+  - [AnyCodable](./AnyCodable)
+  - [AnyCodable](./AnyCodable)
+  - [AnyDecodable](./AnyDecodable)
+  - [AnyDecodable](./AnyDecodable)
+  - [AnyEncodable](./AnyEncodable)
+  - [AnyEncodable](./AnyEncodable)
   - [XRayRecorder.Config](./XRayRecorder_Config):​
     `XRayRecorder` configuration.
   - [XRayRecorder.Config.ContextMissingStrategy](./XRayRecorder_Config_ContextMissingStrategy):​
     Context missing strategy.
   - [XRayNoOpEmitter](./XRayNoOpEmitter):​
     Implements `XRayEmitter` which does not do anything.
-  - [XRayRecorder.Segment.Encoding](./XRayRecorder_Segment_Encoding):​
-    A type representing the ability to encode a `XRayRecorder.Segment` to a String with its JSON representation.
   - [XRayRecorder](./XRayRecorder):​
     X-Ray tracer.
   - [XRayRecorder.Segment](./XRayRecorder_Segment):​
@@ -25,6 +29,8 @@
   - [XRayUDPEmitter](./XRayUDPEmitter):​
     Sends `XRayRecorder.Segment`s to the X-Ray daemon, which will buffer them and upload to the X-Ray API in batches.
     The X-Ray SDK sends segment documents to the daemon to avoid making calls to AWS directly.
+  - [XRayUDPEmitter.SegmentEncoding](./XRayUDPEmitter_SegmentEncoding):​
+    A type representing the ability to encode a `XRayRecorder.Segment` to a String with its JSON representation.
   - [XRayUDPEmitter.EventLoopGroupProvider](./XRayUDPEmitter_EventLoopGroupProvider):​
     Specifies how `EventLoopGroup` will be created and establishes lifecycle ownership.
 
