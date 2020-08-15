@@ -12,6 +12,8 @@
     Context missing strategy.
   - [XRayNoOpEmitter](./XRayNoOpEmitter):​
     Implements `XRayEmitter` which does not do anything.
+  - [XRayNoOpRecorder](./XRayNoOpRecorder):​
+    No operation `XRayRecorder` used when no recording is required.
   - [XRayRecorder](./XRayRecorder):​
     X-Ray tracer.
   - [XRayRecorder.Segment](./XRayRecorder_Segment):​

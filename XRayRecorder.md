@@ -129,7 +129,7 @@ new segment
 Creates new segment.
 
 ``` swift
-public func beginSegment(name:​ String, baggage:​ BaggageContext, metadata:​ Segment.Metadata? = nil) -> XRayRecorder.Segment
+public func beginSegment(name:​ String, baggage:​ BaggageContext, metadata:​ Segment.Metadata? = nil) -> Segment
 ```
 
 Extracts the trace context from the baggage.

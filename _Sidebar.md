@@ -6,6 +6,7 @@
   - [AnyEncodable](./AnyEncodable)
   - [XRayLogEmitter](./XRayLogEmitter)
   - [XRayNoOpEmitter](./XRayNoOpEmitter)
+  - [XRayNoOpRecorder](./XRayNoOpRecorder)
   - [XRayRecorder](./XRayRecorder)
   - [XRayRecorder.Config](./XRayRecorder.Config)
   - [XRayRecorder.Config.ContextMissingStrategy](./XRayRecorder.Config.ContextMissingStrategy)
