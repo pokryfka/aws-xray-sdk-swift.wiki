@@ -44,12 +44,12 @@ public convenience init(eventLoopGroupProvider:​ XRayUDPEmitter.EventLoopGroup
 
 ## Methods
 
-### `segment(name:​context:​metadata:​body:​)`
+### `segment(name:​context:​startTime:​metadata:​body:​)`
 
 Creates new segment.
 
 ``` swift
-@inlinable public func segment<T>(name:​ String, context:​ TraceContext, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (Segment) throws -> T) rethrows -> T
+@inlinable public func segment<T>(name:​ String, context:​ TraceContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> T) rethrows -> T
 ```
 
 Records thrown `Error`.
@@ -58,15 +58,16 @@ Records thrown `Error`.
 
   - name:​ - name:​ segment name
   - context:​ - context:​ the trace context
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ segment body
 
-### `segment(name:​baggage:​metadata:​body:​)`
+### `segment(name:​baggage:​startTime:​metadata:​body:​)`
 
 Creates new segment.
 
 ``` swift
-@inlinable public func segment<T>(name:​ String, baggage:​ BaggageContext, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (Segment) throws -> T) rethrows -> T
+@inlinable public func segment<T>(name:​ String, baggage:​ BaggageContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> T) rethrows -> T
 ```
 
 Records thrown `Error`.
@@ -80,15 +81,16 @@ Depending on the context missing strategy configuration will log an error or fai
 
   - name:​ - name:​ segment name
   - baggage:​ - baggage:​ baggage with the trace context
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ segment body
 
-### `segment(name:​context:​metadata:​body:​)`
+### `segment(name:​context:​startTime:​metadata:​body:​)`
 
 Creates new segment.
 
 ``` swift
-@inlinable public func segment<T, E>(name:​ String, context:​ TraceContext, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
+@inlinable public func segment<T, E>(name:​ String, context:​ TraceContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
 ```
 
 Records thrown `Error` and `.failure`.
@@ -97,15 +99,16 @@ Records thrown `Error` and `.failure`.
 
   - name:​ - name:​ segment name
   - context:​ - context:​ the trace context
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ segment body
 
-### `segment(name:​baggage:​metadata:​body:​)`
+### `segment(name:​baggage:​startTime:​metadata:​body:​)`
 
 Creates new segment.
 
 ``` swift
-@inlinable public func segment<T, E>(name:​ String, baggage:​ BaggageContext, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
+@inlinable public func segment<T, E>(name:​ String, baggage:​ BaggageContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
 ```
 
 Records thrown `Error` and `.failure`.
@@ -119,6 +122,7 @@ Depending on the context missing strategy configuration will log an error or fai
 
   - name:​ - name:​ segment name
   - baggage:​ - baggage:​ baggage with the trace context
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ segment body
 
@@ -134,12 +138,12 @@ public func flush(on eventLoop:​ EventLoop) -> EventLoopFuture<Void>
 
   - eventLoop:​ - eventLoop:​ `EventLoop` used to "do the flushing".
 
-### `segment(name:​context:​metadata:​body:​)`
+### `segment(name:​context:​startTime:​metadata:​body:​)`
 
 Creates new segment.
 
 ``` swift
-@inlinable public func segment<T>(name:​ String, context:​ TraceContext, metadata:​ Segment.Metadata? = nil, body:​ () -> EventLoopFuture<T>) -> EventLoopFuture<T>
+@inlinable public func segment<T>(name:​ String, context:​ TraceContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ () -> EventLoopFuture<T>) -> EventLoopFuture<T>
 ```
 
 Records  `Error`.
@@ -148,15 +152,16 @@ Records  `Error`.
 
   - name:​ - name:​ segment name
   - context:​ - context:​ the trace context
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ segment body
 
-### `segment(name:​baggage:​metadata:​body:​)`
+### `segment(name:​baggage:​startTime:​metadata:​body:​)`
 
 Creates new segment.
 
 ``` swift
-@inlinable public func segment<T>(name:​ String, baggage:​ BaggageContext, metadata:​ Segment.Metadata? = nil, body:​ () -> EventLoopFuture<T>) -> EventLoopFuture<T>
+@inlinable public func segment<T>(name:​ String, baggage:​ BaggageContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ () -> EventLoopFuture<T>) -> EventLoopFuture<T>
 ```
 
 Records  `Error`.
@@ -165,33 +170,35 @@ Records  `Error`.
 
   - name:​ - name:​ segment name
   - baggage:​ - baggage:​ baggage with the trace context
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ segment body
 
-### `beginSegment(name:​context:​metadata:​)`
+### `beginSegment(name:​context:​startTime:​metadata:​)`
 
 Creates new segment.
 
 ``` swift
-public func beginSegment(name:​ String, context:​ TraceContext, metadata:​ Segment.Metadata? = nil) -> Segment
+public func beginSegment(name:​ String, context:​ TraceContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil) -> XRayRecorder.Segment
 ```
 
 #### Parameters
 
   - name:​ - name:​ segment name
   - context:​ - context:​ the trace context
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
 
 #### Returns
 
 new segment
 
-### `beginSegment(name:​baggage:​metadata:​)`
+### `beginSegment(name:​baggage:​startTime:​metadata:​)`
 
 Creates new segment.
 
 ``` swift
-public func beginSegment(name:​ String, baggage:​ BaggageContext, metadata:​ Segment.Metadata? = nil) -> Segment
+public func beginSegment(name:​ String, baggage:​ BaggageContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil) -> XRayRecorder.Segment
 ```
 
 Extracts the trace context from the baggage.
@@ -203,6 +210,7 @@ Depending on the context missing strategy configuration will log an error or fai
 
   - name:​ - name:​ segment name
   - baggage:​ - baggage:​ baggage with the trace context
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
 
 #### Returns

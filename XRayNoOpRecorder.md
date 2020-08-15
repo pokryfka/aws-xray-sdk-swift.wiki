@@ -22,16 +22,16 @@ public init()
 
 ## Methods
 
-### `beginSegment(name:​context:​metadata:​)`
+### `beginSegment(name:​context:​startTime:​metadata:​)`
 
 ``` swift
-override public func beginSegment(name:​ String, context:​ TraceContext, metadata:​ Segment.Metadata? = nil) -> Segment
+override public func beginSegment(name:​ String, context:​ TraceContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil) -> XRayRecorder.Segment
 ```
 
-### `beginSegment(name:​baggage:​metadata:​)`
+### `beginSegment(name:​baggage:​startTime:​metadata:​)`
 
 ``` swift
-override public func beginSegment(name:​ String, baggage:​ BaggageContext, metadata:​ Segment.Metadata? = nil) -> Segment
+override public func beginSegment(name:​ String, baggage:​ BaggageContext, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil) -> XRayRecorder.Segment
 ```
 
 ### `wait(_:​)`

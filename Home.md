@@ -20,6 +20,7 @@
     A segment records tracing information about a request that your application serves.
   - [XRayRecorder.Segment.ID](./XRayRecorder_Segment_ID):​
     A 64-bit identifier in **16 hexadecimal digits**.
+  - [XRayRecorder.Timestamp](./XRayRecorder_Timestamp)
   - [XRayRecorder.TraceID](./XRayRecorder_TraceID):​
     X-Ray Trace ID used to group `XRayRecorder.Segment`s.
   - [XRayRecorder.TraceContext](./XRayRecorder_TraceContext):​

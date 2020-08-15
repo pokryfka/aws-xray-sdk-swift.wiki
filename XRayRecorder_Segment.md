@@ -49,12 +49,12 @@ var isSampled:​ Bool
 
 ## Methods
 
-### `subsegment(name:​metadata:​body:​)`
+### `subsegment(name:​startTime:​metadata:​body:​)`
 
 Creates new subsegment.
 
 ``` swift
-@inlinable public func subsegment<T>(name:​ String, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> T) rethrows -> T
+@inlinable public func subsegment<T>(name:​ String, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> T) rethrows -> T
 ```
 
 Records thrown `Error`.
@@ -62,15 +62,16 @@ Records thrown `Error`.
 #### Parameters
 
   - name:​ - name:​ segment name
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ subsegment body
 
-### `subsegment(name:​metadata:​body:​)`
+### `subsegment(name:​startTime:​metadata:​body:​)`
 
 Creates new subsegment.
 
 ``` swift
-@inlinable public func subsegment<T, E>(name:​ String, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
+@inlinable public func subsegment<T, E>(name:​ String, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
 ```
 
 Records thrown `Error` and `.failure`.
@@ -78,6 +79,7 @@ Records thrown `Error` and `.failure`.
 #### Parameters
 
   - name:​ - name:​ segment name
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ subsegment body
 
@@ -167,17 +169,18 @@ public func end()
 
 Has no effect if the segment has been already ended or emitted in which case an error will be logged.
 
-### `beginSubsegment(name:​metadata:​)`
+### `beginSubsegment(name:​startTime:​metadata:​)`
 
 Creates new subsegment.
 
 ``` swift
-public func beginSubsegment(name:​ String, metadata:​ XRayRecorder.Segment.Metadata? = nil) -> XRayRecorder.Segment
+public func beginSubsegment(name:​ String, startTime:​ XRayRecorder.Timestamp = .now(), metadata:​ XRayRecorder.Segment.Metadata? = nil) -> XRayRecorder.Segment
 ```
 
 #### Parameters
 
   - name:​ - name:​ segment name
+  - startTime:​ - startTime:​ start time, defaults to now
   - metadata:​ - metadata:​ segment metadata
 
 ### `addException(message:​type:​)`

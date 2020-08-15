@@ -12,6 +12,7 @@
   - [XRayRecorder.Config.ContextMissingStrategy](./XRayRecorder.Config.ContextMissingStrategy)
   - [XRayRecorder.Segment](./XRayRecorder.Segment)
   - [XRayRecorder.Segment.ID](./XRayRecorder.Segment.ID)
+  - [XRayRecorder.Timestamp](./XRayRecorder.Timestamp)
   - [XRayRecorder.TraceContext](./XRayRecorder.TraceContext)
   - [XRayRecorder.TraceID](./XRayRecorder.TraceID)
   - [XRayUDPEmitter](./XRayUDPEmitter)
