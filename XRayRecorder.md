@@ -52,6 +52,8 @@ Creates new segment.
 @inlinable public func segment<T>(name:​ String, context:​ TraceContext, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (Segment) throws -> T) rethrows -> T
 ```
 
+Records thrown `Error`.
+
 #### Parameters
 
   - name:​ - name:​ segment name
@@ -66,6 +68,47 @@ Creates new segment.
 ``` swift
 @inlinable public func segment<T>(name:​ String, baggage:​ BaggageContext, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (Segment) throws -> T) rethrows -> T
 ```
+
+Records thrown `Error`.
+
+Extracts the trace context from the baggage.
+Creates new one if the baggage does not contain a valid `XRayContext`.
+
+Depending on the context missing strategy configuration will log an error or fail if the context is missing.
+
+#### Parameters
+
+  - name:​ - name:​ segment name
+  - baggage:​ - baggage:​ baggage with the trace context
+  - metadata:​ - metadata:​ segment metadata
+  - body:​ - body:​ segment body
+
+### `segment(name:​context:​metadata:​body:​)`
+
+Creates new segment.
+
+``` swift
+@inlinable public func segment<T, E>(name:​ String, context:​ TraceContext, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
+```
+
+Records thrown `Error` and `.failure`.
+
+#### Parameters
+
+  - name:​ - name:​ segment name
+  - context:​ - context:​ the trace context
+  - metadata:​ - metadata:​ segment metadata
+  - body:​ - body:​ segment body
+
+### `segment(name:​baggage:​metadata:​body:​)`
+
+Creates new segment.
+
+``` swift
+@inlinable public func segment<T, E>(name:​ String, baggage:​ BaggageContext, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
+```
+
+Records thrown `Error` and `.failure`.
 
 Extracts the trace context from the baggage.
 Creates new one if the baggage does not contain a valid `XRayContext`.
@@ -99,10 +142,29 @@ Creates new segment.
 @inlinable public func segment<T>(name:​ String, context:​ TraceContext, metadata:​ Segment.Metadata? = nil, body:​ () -> EventLoopFuture<T>) -> EventLoopFuture<T>
 ```
 
+Records  `Error`.
+
 #### Parameters
 
   - name:​ - name:​ segment name
   - context:​ - context:​ the trace context
+  - metadata:​ - metadata:​ segment metadata
+  - body:​ - body:​ segment body
+
+### `segment(name:​baggage:​metadata:​body:​)`
+
+Creates new segment.
+
+``` swift
+@inlinable public func segment<T>(name:​ String, baggage:​ BaggageContext, metadata:​ Segment.Metadata? = nil, body:​ () -> EventLoopFuture<T>) -> EventLoopFuture<T>
+```
+
+Records  `Error`.
+
+#### Parameters
+
+  - name:​ - name:​ segment name
+  - baggage:​ - baggage:​ baggage with the trace context
   - metadata:​ - metadata:​ segment metadata
   - body:​ - body:​ segment body
 

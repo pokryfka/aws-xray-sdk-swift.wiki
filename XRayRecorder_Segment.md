@@ -57,6 +57,24 @@ Creates new subsegment.
 @inlinable public func subsegment<T>(name:​ String, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> T) rethrows -> T
 ```
 
+Records thrown `Error`.
+
+#### Parameters
+
+  - name:​ - name:​ segment name
+  - metadata:​ - metadata:​ segment metadata
+  - body:​ - body:​ subsegment body
+
+### `subsegment(name:​metadata:​body:​)`
+
+Creates new subsegment.
+
+``` swift
+@inlinable public func subsegment<T, E>(name:​ String, metadata:​ XRayRecorder.Segment.Metadata? = nil, body:​ (XRayRecorder.Segment) throws -> Result<T, E>) rethrows -> Result<T, E>
+```
+
+Records thrown `Error` and `.failure`.
+
 #### Parameters
 
   - name:​ - name:​ segment name
